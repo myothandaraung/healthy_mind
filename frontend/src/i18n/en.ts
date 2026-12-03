@@ -161,6 +161,19 @@ export default {
     title: 'Body release', heading: 'A gentle full-body release', intro: 'Move through these areas slowly. Let each part soften without forcing a stretch or holding your breath.', safety: 'Stay within a comfortable range. Skip any movement that causes pain, dizziness, numbness, or discomfort.', markStep: 'Mark body-release step {{step}} complete', complete: 'Exercise complete. Pause and notice whether anything feels a little different.', reset: 'Reset steps',
     steps: { 1: { title: 'Settle your feet', body: 'Place both feet on the floor and notice the support beneath them.' }, 2: { title: 'Soften your shoulders', body: 'Lift your shoulders slightly, then let them drop without pushing.' }, 3: { title: 'Relax your hands', body: 'Uncurl your fingers and rest your hands somewhere comfortable.' }, 4: { title: 'Release your face', body: 'Let your jaw loosen and soften the space around your eyes.' }, 5: { title: 'Pause with your breath', body: 'Take two or three natural breaths and allow your body to be still.' } },
   },
+  selfCompassion: {
+    title: 'Kindness reset',
+    heading: 'A brief self-compassion reset',
+    intro: 'Take these steps at your own pace. You do not have to force a feeling or make the difficulty disappear.',
+    markStep: 'Mark kindness-reset step {{step}} complete',
+    complete: 'Reset complete. Carry one kind sentence with you into the next moment.',
+    reset: 'Reset steps',
+    steps: {
+      1: { title: 'Notice the moment', body: 'Quietly name what is difficult right now without judging yourself for it.' },
+      2: { title: 'Remember you are not alone', body: 'Struggle is part of being human. Others have felt something like this too.' },
+      3: { title: 'Offer a kind response', body: 'Choose words you would offer someone you care about, such as: “I can take this one step at a time.”' },
+    },
+  },
   manifestation: {
     eyebrow: 'Intentions with grounded action',
     title: 'Manifestation practice',
