@@ -184,7 +184,7 @@ export default {
     guided: {
       eyebrow: '任意のガイド付き練習', title: '意図を深める', intro: '役立ちそうな項目だけ使ってください。すべてを終える必要はありません。', clear: 'ガイド付き練習を消去', clearConfirm: '感謝、アファメーション、障害への計画、振り返りを消去しますか？意図、イメージ、行動は残ります。',
       gratitudeTitle: '支えになっていることに気づく', gratitudeHelp: '今ありがたいと感じることを3つまで追加します。', gratitudePlaceholder: 'ありがたいと感じること…', addGratitude: '追加', removeGratitude: '感謝の項目を削除', gratitudeCount: '3件中{{count}}件を追加済み',
-      affirmationTitle: '現実的なアファメーションを書く', affirmationHelp: '今の現実を認めながら、自分を支える言葉を選びます。', affirmationLabel: '繰り返し思い出したい現実的な言葉', affirmationPlaceholder: '例：すべての答えがなくても、小さな一歩を踏み出せる。',
+      affirmationTitle: '現実的なアファメーションを書く', affirmationHelp: '今の現実を認めながら、自分を支える言葉を選びます。', affirmationLabel: '繰り返し思い出したい現実的な言葉', affirmationPlaceholder: '例：すべての答えがなくても、小さな一歩を踏み出せる。', affirmationPractice: 'このアファメーションを練習する', affirmationPracticeHelp: '無理に信じようとせず、言葉をゆっくり3回繰り返します。', affirmationRepeat: '1回繰り返した', affirmationProgress: '3回中{{count}}回', affirmationComplete: '練習が終わりました。今、この言葉をどう感じるか少し立ち止まってみましょう。', affirmationReset: 'もう一度練習する',
       obstacleTitle: '障害に備える', obstacleHelp: '妨げになりそうなことに対して、優しく実用的な対応を準備します。', obstacleLabel: '何が難しさにつながりそうですか？', obstaclePlaceholder: '起こりそうな障害…', ifThenLabel: 'もし〜なら、そのときの計画', ifThenPlaceholder: 'もしこれが起きたら、私は…',
       reflectionTitle: '判断せずに振り返る', reflectionHelp: '役立ったことと、次回調整したいことに気づきます。', reflectionLabel: '何が役立ち、何を学び、何を変えたいですか？', reflectionPlaceholder: '一日の終わりの短い振り返り…',
     },

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Check, ChevronDown, Eye, Focus, Footprints, Heart, MoonStar, Plus, ShieldCheck, Sparkles, Trash2 } from 'lucide-react'
+import { Check, ChevronDown, Eye, Focus, Footprints, Heart, MoonStar, Plus, RotateCcw, ShieldCheck, Sparkles, Trash2 } from 'lucide-react'
 import { useTranslation } from '@/i18n'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -21,6 +21,7 @@ export default function ManifestationPage() {
   const [guided, setGuided] = useState<GuidedPractice>(EMPTY_GUIDED)
   const [gratitudeText, setGratitudeText] = useState('')
   const [expanded, setExpanded] = useState<GuidedSection | null>('gratitude')
+  const [affirmationRepetitions, setAffirmationRepetitions] = useState(0)
   const [saved, setSaved] = useState(false)
 
   useEffect(() => {
@@ -65,6 +66,7 @@ export default function ManifestationPage() {
     if (!window.confirm(t('manifestation.guided.clearConfirm'))) return
     setGuided(EMPTY_GUIDED)
     setGratitudeText('')
+    setAffirmationRepetitions(0)
     setExpanded('gratitude')
   }
 
@@ -112,7 +114,18 @@ export default function ManifestationPage() {
 
         <Card padding="none" className="overflow-hidden">
           <button type="button" className="manifestation-disclosure" aria-expanded={expanded === 'affirmation'} aria-controls="guided-affirmation" onClick={() => toggleSection('affirmation')}><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#eeeaf5] text-brand-slate"><Sparkles className="h-5 w-5" /></span><span className="min-w-0 flex-1 text-left"><strong>{t('manifestation.guided.affirmationTitle')}</strong><small>{t('manifestation.guided.affirmationHelp')}</small></span><ChevronDown className={`h-5 w-5 transition-transform ${expanded === 'affirmation' ? 'rotate-180' : ''}`} /></button>
-          {expanded === 'affirmation' && <div id="guided-affirmation" className="manifestation-disclosure__content"><Textarea value={guided.affirmation} onChange={(event) => setGuided((current) => ({ ...current, affirmation: event.target.value }))} label={t('manifestation.guided.affirmationLabel')} placeholder={t('manifestation.guided.affirmationPlaceholder')} className="min-h-28" /></div>}
+          {expanded === 'affirmation' && <div id="guided-affirmation" className="manifestation-disclosure__content">
+            <Textarea value={guided.affirmation} onChange={(event) => { setGuided((current) => ({ ...current, affirmation: event.target.value })); setAffirmationRepetitions(0) }} label={t('manifestation.guided.affirmationLabel')} placeholder={t('manifestation.guided.affirmationPlaceholder')} className="min-h-28" />
+            {guided.affirmation.trim() && <div className="mt-4 rounded-button border border-brand-sage/30 bg-[#f8faf8] p-4" aria-live="polite">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div><p className="font-semibold">{t('manifestation.guided.affirmationPractice')}</p><p className="mt-1 text-xs leading-5 text-gray-500">{t('manifestation.guided.affirmationPracticeHelp')}</p></div>
+                <span className="shrink-0 text-sm font-semibold text-brand-slate">{t('manifestation.guided.affirmationProgress', { count: affirmationRepetitions })}</span>
+              </div>
+              <blockquote className="my-4 border-l-2 border-brand-sage pl-4 text-sm leading-6 text-gray-700">{guided.affirmation}</blockquote>
+              <div className="mb-4 flex gap-2" aria-hidden="true">{[1, 2, 3].map((step) => <span key={step} className={`h-2 flex-1 rounded-full transition-colors ${step <= affirmationRepetitions ? 'bg-brand-slate' : 'bg-brand-sage/25'}`} />)}</div>
+              {affirmationRepetitions < 3 ? <Button type="button" size="sm" onClick={() => setAffirmationRepetitions((count) => Math.min(3, count + 1))}><Check className="mr-2 h-4 w-4" />{t('manifestation.guided.affirmationRepeat')}</Button> : <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p className="text-sm font-medium text-brand-slate">{t('manifestation.guided.affirmationComplete')}</p><Button type="button" size="sm" variant="ghost" onClick={() => setAffirmationRepetitions(0)}><RotateCcw className="mr-2 h-4 w-4" />{t('manifestation.guided.affirmationReset')}</Button></div>}
+            </div>}
+          </div>}
         </Card>
 
         <Card padding="none" className="overflow-hidden">
